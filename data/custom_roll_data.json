@@ -1,0 +1,10 @@
+[
+    {"name": "C_1","font_size":100,"font_name":"ZiTiQuanXinYiGuanHeiTi4.0","rotate":-90,"color":[1, 1, 1,1]},
+    {"name": "C_2","font_size":100,"font_name":"SmileySans-Oblique","rotate":-90,"color":[0.145, 0.48, 0.11,1]},
+    {"name": "C_3","font_size":100,"font_name":"SmileySans-Oblique","rotate":-90,"color":[1, 1, 1,1]},
+    {"name": "C_4","font_size":100,"font_name":"ZiTiQuanXinYiGuanHeiTi4.0","rotate":-90,"color":[0.996, 0.92, 0.6,1]},
+    {"name": "C_5","font_size":100,"font_name":"ZiTiQuanXinYiGuanHeiTi4.0","rotate":-90,"color":[0.54, 0.84, 1,1]},
+    {"name": "C_6","font_size":100,"font_name":"OPPOSans-B","rotate":-90,"color":[0.945, 0.44, 0.286,1]},
+    {"name": "C_7","font_size":100,"font_name":"OPPOSans-B","rotate":-90,"color":[1, 1, 1,1]},
+    {"name": "C_8","font_size":100,"font_name":"OPPOSans-B","rotate":-90,"color":[1, 1, 1,1]}
+]

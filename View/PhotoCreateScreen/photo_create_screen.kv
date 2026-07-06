@@ -1,0 +1,550 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomTabs View.CustomComponents.custom_components
+#:import CustomMDTabsPrimary View.CustomComponents.custom_components
+#:import CustomActionTopAppBarButton View.CustomComponents.custom_components
+#:import CustomElevationButton View.CustomComponents.custom_components
+#:import MDRoundSlider View.CustomComponents.custom_components
+#:import CustomBottomSheet View.CustomComponents.custom_components
+
+
+<CheckConfig@MDCheckbox>:
+    group: 'group_config_select'
+    size_hint: .01,.01
+    opacity: 0
+
+<ConfigCard>:
+    size_hint: None, None
+    size: "100dp", "100dp"
+    theme_bg_color: "Custom"
+    md_bg_color:1,1,1,0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    MDIconButton:
+        theme_bg_color: "Custom"
+        md_bg_color:ThemeColor.get_theme_color("active_color")  if root.is_selected else ThemeColor.get_theme_color("second_color")
+        theme_icon_color: "Custom"
+        icon_color:ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        icon: root.icon
+        style: "filled"
+        pos_hint: {"center_x": .5, "center_y": .5}
+        size_hint: None, None
+        size: "60dp", "60dp"
+        on_press:root.on_press()
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.show_name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    CheckConfig: 
+        id:config_switch
+
+
+<CreatePhotoLutCard>:
+    size_hint: None, None
+    size: "110dp","130dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.roll_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .43,'center_y': .5}
+        text: root.name
+        adaptive_size: True
+        font_style: "Body"
+        role: "medium"
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.active else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.active else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+        
+
+
+<PreviewPhotoCreate@Scatter>:
+    scale_max:2
+    scale_min:0.5
+
+
+<PhotoCreateScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color") 
+    MDBoxLayout:
+        orientation: "vertical"
+        pos_hint: {'center_x': .5,'center_y': .5}
+        id:photo_create_box
+        PreviewPhotoCreate:
+            id:photo_create_scatter
+            size_hint: None, None
+            size:photo_create_box.size
+            pos_hint: {"center_x": .5, "center_y": .5}
+
+    CustomMDTabsPrimary:
+        id: photo_create_tabs
+        on_tab_switch: root.on_tab_switch(*args)
+        CustomTabs:
+            icon:"film"
+            text: "胶卷"
+        CustomTabs:
+            icon:"grain"
+            text: "参数"
+        CustomTabs:
+            icon:"blur"
+            text: "柔光"
+
+    CustomElevationButton:
+        id:close_photo_create
+        icon:"arrow-left"
+        y: root.height - self.height - self.height
+        x: self.width//2
+        on_release:root.on_close() 
+    CustomElevationButton:
+        id:complete_photo_create
+        icon:"progress-check"
+        y: root.height - self.height - self.height
+        x: root.width-self.width-self.width//2
+        on_release:root.on_create_photo()
+    CustomElevationButton:
+        id:pencil
+        icon: "pencil-outline"
+        opacity: 0
+        y: photo_create_tabs.height+dp(10)
+        x: root.width-self.width*2-dp(20)
+        on_release:root.use_pencil()
+    CustomElevationButton:
+        icon: "palette-outline"
+        opacity: 0
+        id:color_picker_palette
+        y: photo_create_tabs.height+dp(10)
+        x: root.width-self.width*3-dp(30)
+        on_release:root.soft_color_picker()
+    CustomElevationButton:
+        id:clear_pencil
+        icon: "broom"
+        opacity: 0
+        y: photo_create_tabs.height+dp(10)
+        x: root.width-self.width*4-dp(40)
+        on_release:root.clear_canvas()
+
+
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_lut
+        size_hint_y:.32
+        on_open: root.load_lut_thread()
+        on_close: root.move_icon_anim(False)
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "胶卷"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                id:lut_close
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: photo_create_bottom_sheet_lut.set_state("toggle")
+        MDBoxLayout:
+            id: content_container_lut
+            orientation: "vertical"
+            RecycleView:
+                id:recycle_scroll_photo_create
+                bar_width: 0
+                size_hint_y:None
+                height:dp(130)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                viewclass: 'CreatePhotoLutCard'
+                RecycleGridLayout:
+                    id:photo_create_lut_list
+                    rows: 1
+                    spacing: "25dp"
+                    default_size_hint: None, None
+                    default_size: dp(110), dp(130)
+                    size_hint: None,None
+                    height:dp(130)
+                    width: self.minimum_width 
+            Widget:
+                size_hint_y:.1       
+            MDRoundSlider:
+                id:lut_opacity
+                range:(0,100)
+                value: 100
+                step:1
+                opacity:0
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:"gray"
+                on_value_pos:root.change_opacity('lut',self.value/ 100)
+            Widget:
+                size_hint_y:.1
+                
+                
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config
+        size_hint_y:.3
+        on_close: 
+            root.config_slider_open("close")
+            root.move_icon_anim(False)
+        on_open: root.config_slider_open("open")
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "参数"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                id:config_close
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: photo_create_bottom_sheet_config.set_state("toggle")
+        MDBoxLayout:
+            orientation: "vertical"
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(100)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    rows: 1
+                    spacing: "20dp"
+                    adaptive_width: True
+                    height:dp(100)
+                    width: self.minimum_width 
+                    id:photo_create_config_list
+            Widget: 
+                size_hint_y:.2
+
+    
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_highlights_limit
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:highlights_limit
+                range:(200,255)
+                value: 255
+                step:1
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:"gray"
+                on_value_pos:root.update_photo_config("highlights_limit")
+            Widget:   
+                
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_shadow_limit
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:shadow_limit
+                range:(0, 50)
+                value: 0
+                step:1
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:"gray"
+                on_value_pos:root.update_photo_config("shadow_limit")
+            Widget:   
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_brightness
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:brightness
+                range: (-40, 40)
+                value: 0
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                on_value_pos:root.update_photo_config("brightness")
+            Widget:   
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_highlight
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:highlight
+                range: (-40, 40)
+                value: 0
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                on_value_pos:root.update_photo_config("highlight")
+            Widget: 
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_shadow
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:shadow
+                range: (-40, 40)
+                value: 0
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                on_value_pos:root.update_photo_config("shadow")
+            Widget: 
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_saturation
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:saturation
+                range: (-40, 40)
+                value: 0
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                on_value_pos:root.update_photo_config("saturation")
+            Widget: 
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_config_particle
+        size_hint_y:.06
+        sheet_type:"standard"
+        MDBoxLayout:
+            orientation: "vertical"
+            MDRoundSlider:
+                id:particle
+                range: (0, 100)
+                value: 0
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:"gray"
+                on_value_pos:root.update_photo_config("particle")
+            Widget: 
+
+
+
+
+
+       
+
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_soft
+        size_hint_y:.3
+        on_open:root.bottom_sheet_lock("lock")
+        on_close:
+            root.bottom_sheet_lock("unlock")
+            root.move_icon_anim(False)
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "柔光"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                id:soft_close
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: photo_create_bottom_sheet_soft.set_state("toggle")
+        MDBoxLayout:
+            id: content_container_soft
+            orientation: "vertical"
+            spacing: dp(10)
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height:True
+                MDLabel:
+                    text: "阈值"
+                    halign: "center"
+                    adaptive_height: True
+                    size_hint_x: .2
+                MDRoundSlider:
+                    id:soft_thresholds
+                    range:(1,255)
+                    value: 100
+                    step:1
+                    track_active_width: dp(30)
+                    track_inactive_width: dp(30)
+                    pos_hint: {"center_x": .5, "center_y": .5}
+                    track_active_color:ThemeColor.get_theme_color( "active_color")
+                    track_inactive_color:"gray"
+                    on_value_pos:soft_thresholds_label.text = str(int(self.value))
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    id:soft_thresholds_label
+                    size_hint_x: .2
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height:True
+                MDLabel:
+                    text: "亮度"
+                    halign: "center"
+                    adaptive_height: True
+                    size_hint_x: .2
+                MDRoundSlider:
+                    id:soft_light
+                    range:(0,50)
+                    value: 20
+                    step:10
+                    track_active_width: dp(30)
+                    track_inactive_width: dp(30)
+                    pos_hint: {"center_x": .5, "center_y": .5}
+                    track_active_color:ThemeColor.get_theme_color( "active_color")
+                    track_inactive_color:"gray"
+                    on_value_pos:soft_light_label.text =str(int(self.value/10))
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    id:soft_light_label
+                    size_hint_x: .2
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height:True
+                MDLabel:
+                    text: "级别"
+                    halign: "center"
+                    adaptive_height: True
+                    size_hint_x: .2
+                MDRoundSlider:
+                    id:soft_level
+                    range:(0,100)
+                    value: 50
+                    step:10
+                    track_active_width: dp(30)
+                    track_inactive_width: dp(30)
+                    pos_hint: {"center_x": .5, "center_y": .5}
+                    track_active_color:ThemeColor.get_theme_color( "active_color")
+                    track_inactive_color:"gray"
+                    on_value_pos:soft_level_label.text = str(int(self.value/10))
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    id:soft_level_label
+                    size_hint_x: .2
+            MDButton:
+                style: "filled"
+                on_release: root.soft_update()
+                pos_hint: {'center_x': .5}
+                theme_bg_color: "Custom"
+                md_bg_color: ThemeColor.get_theme_color("icon_color")
+                MDButtonText:
+                    text: "生成"
+                    theme_text_color: "Custom"
+                    text_color: ThemeColor.get_theme_color("white")
+            Widget:
+                
+
+
+    CustomElevationButton:
+        id:select_compare
+        icon: "select-compare"
+        y: photo_create_tabs.height+dp(10)
+        x: root.width-self.width-dp(10)
+        on_press:root.on_raw()
+        on_release:root.on_process()
+
+
+
+
+    CustomBottomSheet:
+        id: photo_create_bottom_sheet_color_picker
+        size_hint_y:.5
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "画笔颜色"
+                pos_hint: {"center_y": .5}
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                id:color_picker_close
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: photo_create_bottom_sheet_color_picker.set_state("toggle")
+        MDBoxLayout:
+            orientation: "vertical"
+            id:content_container_color_picker
+            MDLabel:
+                adaptive_size: True
+                text: "当前颜色"
+                font_style: "Title"
+                role: "medium"
+                bold: True
+                padding:[self.size[1]*2,0]
+                color:root.light_text_color
+                pos_hint: {"center_x": .5, "center_y": .5}
+                canvas.before:
+                    Color:
+                        rgba:root.light_bg_color # 绑定到 label_color 属性 (1,1,1,1)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [self.size[1]/2,]  # 圆角半径
+

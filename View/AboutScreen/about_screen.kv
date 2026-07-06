@@ -1,0 +1,122 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomActionTopAppBarButton View.CustomComponents.custom_components
+
+<BeianLabel>:
+    adaptive_height: True
+    theme_text_color: "Custom"
+    text_color: "grey"
+    halign: "center" 
+
+
+<PrivacySwitch@MDSwitch>: 
+    widget_style: "ios"
+    pos_hint: {'center_y': 0.4, 'right': .9} 
+    track_color_inactive:ThemeColor.get_theme_color("inactive_color")
+    track_color_active:ThemeColor.get_theme_color("active_color")
+    thumb_color_active: ThemeColor.get_theme_color("white_color") 
+    thumb_color_inactive:ThemeColor.get_theme_color("white_color") 
+
+
+<AboutItemFrame@MDBoxLayout>:
+    orientation: "vertical"
+    adaptive_height: True
+
+    canvas.before:
+        Color:
+            rgba:ThemeColor.get_theme_color("second_color",1) 
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [40,]  # 设置圆角半径
+
+<AboutScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color")
+    MDSliverAppbar:
+        background_color: ThemeColor.get_theme_color( "first_color")
+        hide_appbar: True
+        id:settings_box
+        radius: 40
+        MDTopAppBar:
+            type: "medium"
+            MDTopAppBarLeadingButtonContainer:
+                CustomActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release:root.switch("Settings")
+            MDTopAppBarTitle:
+                text:"关于"
+            MDTopAppBarTrailingButtonContainer:
+        MDSliverAppbarHeader:
+            FitImage:
+                source:"assets/presplash.png" 
+        MDSliverAppbarContent:
+            theme_bg_color: "Custom"
+            md_bg_color: ThemeColor.get_theme_color( "first_color")
+            orientation: "vertical"
+            padding: "12dp"
+            spacing: "12dp"
+            adaptive_height: True
+            AboutItemFrame:
+                MDListItem:
+                    theme_bg_color: "Custom"
+                    md_bg_color: 0,0,0,0
+                    focus_behavior:False
+                    on_release:root.show_privacy_tite_dialog('agreements')
+                    MDListItemHeadlineText:
+                        text:  "用户协议"
+                    #PrivacySwitch:
+                        #id:agreements_switch
+                        #on_active:root.update_privacy("set_agreements",self.active)     
+                MDListItem:
+                    theme_bg_color: "Custom"
+                    md_bg_color: 0,0,0,0
+                    focus_behavior:False
+                    on_release:root.show_privacy_tite_dialog('privacy')
+                    MDListItemHeadlineText:
+                        text:  "隐私政策"
+                    #PrivacySwitch:
+                        #id:privacy_switch
+                        #on_active:root.update_privacy("set_privacy",self.active)
+            AboutItemFrame:
+                MDListItem:
+                    theme_bg_color: "Custom"
+                    md_bg_color: 0,0,0,0
+                    focus_behavior:False
+                    on_release:root.check_version()
+                    MDListItemHeadlineText:
+                        text:  "检查更新"
+
+            AboutItemFrame:
+                MDListItem:
+                    theme_bg_color: "Custom"
+                    md_bg_color: 0,0,0,0
+                    focus_behavior:False
+                    on_release:root.go_url("license")
+                    MDListItemLeadingIcon:
+                        icon:"alpha-c-circle-outline"
+                    MDListItemHeadlineText:
+                        text:  "开放源代码许可"
+            Widget:
+                size_hint_y: None
+                height: "150dp"
+            MDLabel:
+                text: "软件版本号："+root.version
+                adaptive_height: True
+                theme_text_color: "Custom"
+                text_color: "grey"
+                halign: "center"
+            MDLabel:
+                text: "App服务备案号"
+                adaptive_height: True
+                theme_text_color: "Custom"
+                text_color: "grey"
+                halign: "center"
+            BeianLabel:
+                text: "桂ICP备2024033277号-2A >"
+                on_press: root.go_beian("https://beian.miit.gov.cn/")
+                adaptive_height: True
+                theme_text_color: "Custom"
+                text_color: "blue"
+                halign: "center"
+                
+                        

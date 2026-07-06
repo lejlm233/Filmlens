@@ -1,0 +1,22 @@
+{
+    "Classic": {
+        "style": [
+            {"name":"CLASSIC_black","show_name":"原色皮革"},
+            {"name":"CLASSIC_orange","show_name":"橙色皮革"},
+            {"name":"CLASSIC_blue","show_name":"青蓝材质"},
+            {"name":"CLASSIC_silverwhite","show_name":"耀银白"},
+            {"name":"CLASSIC_wood","show_name":"炭化木"}
+        ]
+    },
+    "Simple": {
+        "style": [
+            {"name":"simple_black","show_name":"暗调"},
+            {"name":"simple_white","show_name":"明调"}
+        ]
+    },
+    "Metal": {
+        "style": [
+            {"name":"Metal_white","show_name":"原色铝合金"}
+        ]
+    }
+}

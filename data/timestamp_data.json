@@ -1,0 +1,38 @@
+[
+    {
+        "name": "OFF",
+        "font": "OPPOSans-R",
+        "text": "OFF",
+        "rgba": [
+            240,
+            210,
+            26,
+            240
+        ],
+        "text_size": 30
+    },
+    {
+        "name": "S_1",
+        "font": "nbp-readout",
+        "text": "2023.08.01",
+        "rgba": [
+            240,
+            210,
+            26,
+            200
+        ],
+        "text_size": 30
+    },
+    {
+        "name": "S_2",
+        "font": "ZiTiQuanXinYiGuanHeiTi4.0",
+        "text": "2023-08-01",
+        "rgba": [
+            240,
+            210,
+            26,
+            200
+        ],
+        "text_size": 30
+    }
+]

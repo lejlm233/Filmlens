@@ -1,0 +1,222 @@
+#:import  ThemeColor Logic.theme_color
+
+<CustomTopAppBar>:
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color( "first_color")
+    theme_shadow_color: "Custom"
+    shadow_color: ThemeColor.get_theme_color("shadow_color")
+    theme_shadow_offset: "Custom"
+    shadow_offset: (0, 0)
+    theme_shadow_softness: "Custom"
+    shadow_softness: 0
+    theme_elevation_level: "Custom"
+    elevation_level: 0
+
+<CustomTabs>:
+    MDTabsItemIcon:
+        icon: root.icon
+    MDTabsItemText:
+        text:root.text
+
+
+<CustomMDTabsPrimary>:
+    pos_hint_y: None
+    y:0
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color( "first_color")
+
+
+<CustomActionTopAppBarButton>:
+    theme_icon_color: "Custom"
+    icon_color: ThemeColor.get_theme_color("icon_color")
+
+<CustomActionTopAppBarLabelButton>:
+    pos_hint: {'center_x': .5,'center_y': .5}
+    style:"text"
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("icon_color")
+    MDButtonText:
+        text:root.text
+        theme_text_color:"Custom"
+        text_color:ThemeColor.get_theme_color("text_color")
+
+
+
+<CustomNavigationBar>:
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color( "first_color")
+    theme_shadow_color: "Custom"
+    shadow_color: ThemeColor.get_theme_color("shadow_color")
+    theme_shadow_offset: "Custom"
+    shadow_offset: (0, 0)
+    theme_shadow_softness: "Custom"
+    shadow_softness: 0
+    theme_elevation_level: "Custom"
+    elevation_level: 0
+
+<CustomElevationButton>:
+    icon: root.icon
+    style: "tonal"
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("icon_color") 
+    theme_icon_color: "Custom"
+    icon_color: "white"
+ 
+
+
+<LoadingDialog>:
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("third_color") 
+    focus_behavior:True
+    MDDialogIcon:
+        icon:root.icon
+    MDDialogHeadlineText:
+        text:root.head_text
+    MDDialogSupportingText:
+        text:root.body_text
+    MDDialogContentContainer:
+        MDLinearProgressIndicator:
+            id: progress
+            size_hint_x: .5
+            type: "determinate"
+            pos_hint: {'center_x': .5, 'center_y': .4}
+    MDDialogButtonContainer:
+
+
+
+<ElevationPanel>
+    theme_bg_color: "Custom"
+    md_bg_color: root.md_bg_color
+    theme_elevation_level: "Custom"
+    elevation_level: 1
+    theme_shadow_softness: "Custom"
+    shadow_softness: 4
+    theme_shadow_color: "Custom"
+    shadow_color: ThemeColor.get_theme_color( "shadow_color") 
+    theme_shadow_offset: "Custom"
+    shadow_offset: (0, 3)
+
+
+
+<LabelButton>:
+    theme_text_color: "Custom"
+    text_color: "blue"
+    halign: "left" 
+    font_style: "Body"
+    role: "small"
+
+<TitleText>:
+    adaptive_size: True
+    text: root.text
+    font_style: "Title"
+    role: "medium"
+    bold: True
+    padding:[self.size[1]/2,0]
+    color: ThemeColor.get_theme_color("white_color") 
+    canvas.before:
+        Color:
+            rgba: ThemeColor.get_theme_color("second_color",1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.size[1]/2,]  # 圆角半径
+
+
+<MDRoundSlider>
+    track_active_step_point_color: 0, 0, 0,0
+    track_inactive_step_point_color:  0, 0, 0,0
+    canvas:
+        Clear
+        # Inactive track.
+        Color:
+            rgba:
+                ( \
+                self.theme_cls.surfaceVariantColor \
+                if not self.track_inactive_color else \
+                self.track_inactive_color \
+                ) \
+                if not self.disabled else \
+                self.theme_cls.onSurfaceColor[:-1] + [.12]
+        RoundedRectangle:
+            size:
+                ( \
+                self.width - self.padding * 2, \
+                self.track_inactive_width \
+                ) \
+                if self.orientation == "horizontal" else \
+                ( \
+                self.track_inactive_width, \
+                self.height - self.padding * 2 \
+                )
+            pos:
+                ( \
+                self.x + self.padding, \
+                self.center_y - self.track_inactive_width / 2 \
+                ) \
+                if self.orientation == "horizontal" else \
+                ( \
+                self.center_x - self.track_inactive_width / 2, \
+                self.y + self.padding \
+                )
+            #radius:[0,self.track_active_width / 2,self.track_active_width / 2,0] # 定义圆角半径
+            radius:[dp(5),] # 定义圆角半径
+
+        # Active track.
+        Color:
+            rgba:
+                ( \
+                self.theme_cls.primaryColor \
+                if not self.track_active_color else \
+                self.track_active_color \
+                ) \
+                if not self.disabled else \
+                self.theme_cls.onSurfaceColor[:-1] + [.38]
+        RoundedRectangle:
+            size:
+                (\
+                max((self.width - self.padding * 2) * self.value_normalized, dp(10)),\
+                self.track_active_width\
+                ) if self.orientation == "horizontal" else \
+                (\
+                self.track_active_width,\
+                max((self.height - self.padding * 2) * self.value_normalized,dp(10))\
+                )
+            pos:
+                (self.x + self.padding, self.center_y - self.track_active_width / 2) \
+                if self.orientation == "horizontal" else \
+                (self.center_x - self.track_active_width / 2, self.y + self.padding)
+            #radius: [0,self.track_active_width / 2,self.track_active_width / 2,0]  # 定义圆角半径
+            radius:[dp(5),] # 定义圆角半径
+
+            
+
+
+<CustomBottomSheet>:
+    enable_swiping:False
+    sheet_type:"modal"
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("first_color") 
+
+
+
+
+<PrivacyModal>
+    size_hint:1,1
+    auto_dismiss:False
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: dp(10)
+        theme_bg_color: "Custom"
+        md_bg_color:ThemeColor.get_theme_color("bg_color") 
+        size_hint:1,1
+        MDBoxLayout:
+            id: header
+            adaptive_height: True
+            padding: dp(10)
+            spacing: dp(20)
+            CustomElevationButton:
+                icon:"arrow-left"
+                on_release: root.dismiss() 
+        ScrollView:
+            do_scroll_x: False
+            id:text_content

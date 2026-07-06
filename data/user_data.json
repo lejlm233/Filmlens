@@ -1,0 +1,27 @@
+{
+    "first_open_key": {
+        "app": "0",
+        "camera": "0",
+        "live": "0",
+        "live_settings": "0",
+        "import_lut": "0",
+        "gallery": "0",
+        "classic_carousel_tips": "0",
+        "proad_date_ts": 0
+    },
+    "set_lut": "Standard",
+    "set_camera": "Classic",
+    "set_rollplay": "S_1",
+    "set_homepage": "0",
+    "set_grid_line": "0",
+    "set_save_original_image": "0",
+    "set_feedback": "1",
+    "set_live": "1",
+    "set_live_quality": "1",
+    "set_privacy": "0",
+    "set_agreements": "0",
+    "set_flash_light_color":"",
+    "upgrade_item":["这个是给更新lut等项目时替换相应的json文件用的"],
+    "version": "1.0.1"
+
+}

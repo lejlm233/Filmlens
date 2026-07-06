@@ -1,0 +1,61 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomElevationButton View.CustomComponents.custom_components
+
+<PreviewPhoto>:
+    #do_rotation: False
+    size_hint: None, None
+
+<PhotoPreview>:
+
+<GalleryCameraScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        pos_hint: {"center_x": .5, "center_y": .5}
+        size_hint: None, None
+        size:root.size
+        id: gallery_preview_container
+        PreviewPhoto:
+            id:photo_box_gallery
+            pos_hint: {"center_x": .5, "center_y": .5}
+    MDRecycleView:
+        id: recycle_scroll
+        viewclass: 'GalleryImage'
+        y:0  # 设置y坐标提示为0，使其位于底部
+        size_hint_y: None  # 将size_hint_y设置为None以允许指定固定高度
+        height: root.height * .1  # 指定高度为屏幕高度的10%
+        do_scroll_x: True
+        do_scroll_y: False
+        MDRecycleGridLayout:
+            theme_bg_color: "Custom"
+            md_bg_color: ThemeColor.get_theme_color("first_color")
+            adaptive_width: True
+            rows: 1
+            default_size: dp(50), dp(50)
+            default_size_hint:  None,.1
+            padding: dp(4)
+            spacing: dp(10)
+            size_hint_x: None
+            width: self.minimum_width    
+
+
+    CustomElevationButton:
+        id:frame_button
+        icon:"image-frame"
+        y:recycle_scroll.height + self.height//3
+        x:root.width-self.width-dp(10)
+        on_release:root.open_edit_frame_sheet()
+    CustomElevationButton:
+        id:share_button
+        icon:"share-variant-outline"
+        y:recycle_scroll.height + self.height//3
+        x:root.width-self.width*2-dp(20)
+        on_release:root.share_image()
+
+    CustomElevationButton:
+        id:delete_button
+        icon:"delete-outline"
+        y:recycle_scroll.height + self.height//3
+        x:root.width-self.width*3-dp(30)
+        on_release:root.show_photo_delete_alert_dialog()
+        md_bg_color: ThemeColor.get_theme_color("warning_color")
+

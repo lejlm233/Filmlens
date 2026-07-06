@@ -1,0 +1,233 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomElevationButton View.CustomComponents.custom_components
+#:import CustomBottomSheet View.CustomComponents.custom_components
+#:import CustomTabs View.CustomComponents.custom_components
+#:import CustomMDTabsPrimary View.CustomComponents.custom_components
+#:import MDRoundSlider View.CustomComponents.custom_components
+
+<LogoCard>:
+    size_hint: None, None
+    size: "50dp","50dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.logo_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+
+
+<Check_Frame_Style@MDCheckbox>:
+    group: 'group_frame_style'
+    size_hint: .01,.01
+    opacity: 0
+
+<FrameStyleCard>:
+    size_hint: None, None
+    size: "140dp","110dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.frame_style_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.show_name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    Check_Frame_Style:
+        id:check_frame_style
+
+
+
+<FrameCreateScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color") 
+    MDBoxLayout:
+        orientation: "vertical"
+        pos_hint: {'center_x': .5,'center_y': .5}
+        ScatterPlane:
+            #do_scale: False
+            do_rotation: False
+            #do_translation: False
+            id:frame_scatter
+            MDRelativeLayout:
+                size_hint:None, None
+                id:frame_box
+    
+    CustomMDTabsPrimary:
+        on_tab_switch: root.on_tab_switch(*args)
+        CustomTabs:
+            icon:"dock-left"
+            text: "样式"
+        CustomTabs:
+            icon:"cat"
+            text: "图标"
+        CustomTabs:
+            icon:"grain"
+            text: "参数"
+        
+
+
+    CustomElevationButton:
+        id:close_frame_edit
+        icon:"arrow-left"
+        y: root.height - self.height - self.height
+        x: self.width//2
+        on_release:root.on_close() 
+    CustomElevationButton:
+        id:complete_frame_edit
+        icon:"progress-check"
+        y: root.height - self.height - self.height
+        x: root.width-self.width-self.width//2
+        on_release:root.on_photo_out()
+
+    CustomBottomSheet:
+        id: frame_edit_bottom_sheet_style
+        size_hint_y:.28
+        on_open: root.load_frame_style()
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "边框样式"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: frame_edit_bottom_sheet_style.set_state("toggle")
+
+        MDBoxLayout:
+            orientation: "vertical"
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(140)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    id:frame_edit_style_list
+                    rows: 1
+                    spacing: "15dp"
+                    adaptive_width: True
+                    height:dp(140)
+                    width: self.minimum_width 
+            Widget:
+                size_hint_y: .1
+                
+    CustomBottomSheet:
+        id: frame_edit_bottom_sheet_logo
+        size_hint_y:.36
+        on_open: root.on_load_logo_list()
+        md_bg_color: ThemeColor.get_theme_color( "second_color") 
+        #on_close: root.move_icon_anim(False)
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "Logo"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: frame_edit_bottom_sheet_logo.set_state("toggle")
+        MDBoxLayout:
+            orientation: "vertical"
+            RecycleView:
+                id:recycle_scroll_logo
+                bar_width: 0
+                size_hint_y:None
+                height:dp(130)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                viewclass: 'LogoCard'
+                RecycleGridLayout:
+                    id:frame_edit_logo_list
+                    rows: 2
+                    spacing: "25dp"
+                    default_size_hint: None, None
+                    default_size: dp(50), dp(50)
+                    size_hint: None,None
+                    height:dp(130)
+                    width: self.minimum_width 
+            Widget:
+                size_hint_y:.1       
+            MDRoundSlider:
+                id:logo_scale
+                range:(-60,-10)
+                value: -60
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:"gray"
+                on_value_pos:root.change_logo_scale(self.value)
+            Widget:
+                size_hint_y:.1
+
+    CustomBottomSheet:
+        id: frame_edit_bottom_sheet_config
+        size_hint_y:.5
+        #on_open: root.on_load_logo_list()
+        md_bg_color: ThemeColor.get_theme_color( "second_color") 
+        #on_close: root.move_icon_anim(False)
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "参数"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: frame_edit_bottom_sheet_config.set_state("toggle")
+        MDBoxLayout:
+            orientation: "vertical"
+            MDTextField:
+                id:title_1
+                mode: "outlined"
+                size_hint_x: .9
+                pos_hint: {"center_x": .5,"center_y": .5}
+                on_cursor:root.uptate_title(self.text,"title_1")
+            Widget:
+                size_hint_y:.1
+            MDTextField:
+                id:title_2
+                mode: "outlined"
+                size_hint_x: .9
+                pos_hint: {"center_x": .5,"center_y": .5}
+                on_cursor:root.uptate_title(self.text,"title_2")
+            Widget:
+                size_hint_y:.1
+            MDTextField:
+                id:title_3
+                mode: "outlined"
+                size_hint_x: .9
+                pos_hint: {"center_x": .5,"center_y": .5}
+                on_cursor:root.uptate_title(self.text,"title_3")
+            Widget:
+                size_hint_y:.3
+                

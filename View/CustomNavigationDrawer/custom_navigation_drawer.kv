@@ -1,0 +1,538 @@
+#:import  ThemeColor Logic.theme_color
+#:import MDRoundSlider View.CustomComponents.custom_components
+#:import TitleText View.CustomComponents.custom_components
+
+<LutView>:
+    theme_bg_color: "Custom"
+    md_bg_color:(1, 1, 1, 0)
+    ripple_effect: False
+    AsyncImage:
+        source:root.roll_path
+        size_hint_x: .3
+        pos_hint: {"center_x": .5, "center_y": .5}
+    MDBoxLayout:
+        size_hint_x: .7
+        adaptive_height: True
+        orientation: "vertical"
+        pos_hint: {"center_x": .5, "center_y": .5}
+        MDLabel:
+            adaptive_size: True
+            text: root.name
+            font_style: "Title"
+            role: "medium"
+            bold: True
+            padding:[self.size[1]/2,0]
+            color:  ThemeColor.get_theme_color("inactive_color")  if root.active else ThemeColor.get_theme_color("white") 
+            canvas.before:
+                Color:
+                    rgba: ThemeColor.get_theme_color("active_color",1)  if root.active else ThemeColor.get_theme_color("active_color",0) 
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [self.size[1]/2,]  # 圆角半径
+        MDLabel:
+            adaptive_height: True
+            text:root.description
+            color: "white"
+            font_style: "Body"
+            role: "medium"
+
+
+<LUTNavigationDrawer>:
+    id: nav_drawer_lut
+    swipe_distance:200
+    swipe_edge_width:200
+    enable_swiping:True if self.state == "open" else False
+    opening_time:.4
+    closing_time:.4
+    radius: (0, 40, 40, 0)
+    padding: 0,0,0,0
+    background_color:ThemeColor.get_theme_color("first_color") 
+    orientation: "vertical"
+    Widget:
+        size_hint_y :.05
+    RecycleView:
+        id: recycle_lut_scroll
+        viewclass: 'LutView'
+        effect_cls:"ScrollEffect"
+        bar_width: 0
+        size_hint_x: None
+        width: nav_drawer_lut.width
+        do_scroll_x: False
+        do_scroll_y: True
+        RecycleGridLayout:
+            id:nav_box
+            default_size: None, dp(140)
+            default_size_hint: 1, None
+            size_hint_y: None
+            height: self.minimum_height
+            cols: 1
+            spacing: "0dp"
+
+
+<ConfigNavigationDrawer>:
+    id:nav_drawer_config
+    sheet_type:"modal"
+    enable_swiping:False
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("first_color") 
+    size_hint_y:.4
+    opacity:1 if self.state == "open" else 0 
+
+    MDBottomSheetDragHandle:
+        drag_handle_color: 0,0,0,0
+        MDBottomSheetDragHandleTitle:
+            id:config_show
+            text:"参数调节"
+            text_color: "gray"
+        MDBottomSheetDragHandleButton:
+            theme_icon_color:"Custom"
+            icon_color:ThemeColor.get_theme_color("icon_color")
+            icon: "arrow-down"
+            ripple_effect: False
+            on_release: nav_drawer_config.set_state("toggle")
+        
+    MDBoxLayout:
+        orientation: "vertical"
+        ScrollView:
+            #bar_width: 0
+            do_scroll_x: False
+            do_scroll_y: True
+            effect_cls:"ScrollEffect"
+            MDGridLayout:
+                cols: 1
+                spacing: "10dp"
+                adaptive_height: True
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "颗粒效果"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:particle
+                        range: (0, 100)
+                        value: 0
+                        step:10
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:"gray"
+                        on_value_pos:
+                            config_show.text = "颗粒效果: "+str(int(self.value)/10)
+                            root.update_config()
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "亮度"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:brightness
+                        range: (-40, 40)
+                        value: 0
+                        step:10
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                        on_value_pos:
+                            config_show.text = "亮度: "+str(int(self.value)/10)
+                            root.update_config()
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "高光"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:highlight
+                        range: (-40, 40)
+                        value: 0
+                        step:10
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                        on_value_pos:
+                            config_show.text = "高光: "+str(int(self.value)/10)
+                            root.update_config()
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "阴影"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:shadow
+                        range: (-40, 40)
+                        value: 0
+                        step:10
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                        on_value_pos:
+                            config_show.text = "阴影: "+str(int(self.value)/10)
+                            root.update_config()
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "高光限制"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:highlights_limit
+                        range:(200,255)
+                        value: 255
+                        step:1
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:"gray"
+                        on_value_pos:
+                            config_show.text = "高光限制: "+str(int(self.value))
+                            root.update_config()
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "阴影限制"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:shadow_limit
+                        range:(0, 50)
+                        value: 0
+                        step:1
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:"gray"
+                        on_value_pos:
+                            config_show.text = "阴影限制: "+str(int(self.value))
+                            root.update_config()
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height:True
+                    size_hint_x: None
+                    width: nav_drawer_config.width
+                    MDLabel:
+                        text: "色彩强度"
+                        halign: "center"
+                        size_hint_x: .3
+                    MDRoundSlider:
+                        id:saturation
+                        range: (-40, 40)
+                        value: 0
+                        step:10
+                        size_hint_x: .8
+                        track_active_width: dp(30)
+                        track_inactive_width: dp(30)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        track_active_color:ThemeColor.get_theme_color( "active_color")
+                        track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                        on_value_pos:
+                            config_show.text = "色彩强度: "+str(int(self.value)/10)
+                            root.update_config()
+
+    Widget:
+        size_hint_y: .1        
+
+
+<CustomCheckCamera@MDCheckbox>:
+    group: 'group_camera_manager'
+    size_hint: .1,.1
+    opacity: 0
+
+
+<CustomCameraView>:
+    size_hint: None, None
+    size: "200dp","150dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.source
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y: .1
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.text
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    CustomCheckCamera:
+        id:switch_cam_drawer
+    
+
+<CameraNavigationDrawer>:
+    id:nav_drawer_camera
+    enable_swiping:False
+    sheet_type:"modal"
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("first_color") 
+    size_hint_y:.3
+    opacity:1 if self.state == "open" else 0 
+    MDBottomSheetDragHandle:
+        drag_handle_color: 0, 0, 0, 0
+        MDBottomSheetDragHandleTitle:
+            text:  "相机"
+            text_color: "gray"
+        MDBottomSheetDragHandleButton:
+            theme_icon_color:"Custom"
+            icon_color:ThemeColor.get_theme_color("icon_color")
+            icon: "view-carousel-outline"
+            ripple_effect: False
+            on_release: root.open_camera_style_drawer()
+        MDBottomSheetDragHandleButton:
+            theme_icon_color:"Custom"
+            icon_color:ThemeColor.get_theme_color("icon_color")
+            icon: "arrow-down"
+            ripple_effect: False
+            on_release: nav_drawer_camera.set_state("toggle")
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "20dp"
+        ScrollView:
+            bar_width: 0
+            size_hint_y:None
+            height:dp(150)
+            do_scroll_x: True
+            do_scroll_y: False
+            effect_cls:"ScrollEffect"
+            MDGridLayout:
+                id:camera_list_drawer
+                rows: 1
+                spacing: "20dp"
+                adaptive_height: True
+                adaptive_width: True
+                height:dp(150)
+                width: self.minimum_width 
+
+            
+
+<CheckTimestamp@MDCheckbox>:
+    group: 'group_timestamp_select'
+    size_hint: .01,.01
+    opacity: 0
+
+<TimestampCard>:
+    size_hint: None, None
+    size: "100dp", "150dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.timestamp_text
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    CheckTimestamp: 
+        id:timestamp_switch
+            
+            
+<CheckSound@MDCheckbox>:
+    group: 'group_sound_select'
+    size_hint: .01,.01
+    opacity: 0
+
+<SoundCard>:
+    size_hint: None, None
+    size: "100dp", "100dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    MDIconButton:
+        theme_bg_color: "Custom"
+        md_bg_color:ThemeColor.get_theme_color("active_color")  if root.is_selected else ThemeColor.get_theme_color("second_color")
+        theme_icon_color: "Custom"
+        icon_color:ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        size_hint: None, None
+        size: "60dp", "60dp"
+        icon:  "music-note"
+        style: "filled"
+        pos_hint: {"center_x": .5, "center_y": .5}
+        on_press:root.on_press()
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.sound_name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    CheckSound: 
+        id:sound_switch
+
+
+<Check_Style@MDCheckbox>:
+    group: 'group_check_style'
+    size_hint: .01,.01
+    opacity: 0
+
+<StyleCard>:
+    size_hint: None, None
+    size: "121dp", "100dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.source
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y: .1
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.show_name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    Check_Style:
+        id:check_style
+
+
+<CameraStyleBottomSheet>
+    id: camera_style_bottom_sheet
+    theme_bg_color: "Custom"
+    sheet_type:"modal"
+    md_bg_color: ThemeColor.get_theme_color("first_color") 
+    enable_swiping:False
+    size_hint_y:.7
+    MDBottomSheetDragHandle:
+        drag_handle_color: 0, 0, 0, 0
+        MDBottomSheetDragHandleTitle:
+            text:  "定制"
+            text_color: "gray"
+        MDBottomSheetDragHandleButton:
+            theme_icon_color:"Custom"
+            icon_color:ThemeColor.get_theme_color("icon_color")
+            icon: "arrow-down"
+            ripple_effect: False
+            on_release: camera_style_bottom_sheet.set_state("toggle")
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "20dp"
+        adaptive_height: True
+        pos_hint: {'center_x': .5}
+        TitleText:
+            text: "材质/颜色"
+        ScrollView:
+            bar_width: 0
+            size_hint_y:None
+            height:dp(100)
+            do_scroll_x: True
+            do_scroll_y: False
+            effect_cls:"ScrollEffect"
+            MDGridLayout:
+                id:camera_style_list
+                rows: 1
+                spacing: "20dp"
+                adaptive_height: True
+                adaptive_width: True
+                height:dp(100)
+                width: self.minimum_width 
+        TitleText:
+            text: "快门声"
+        ScrollView:
+            bar_width: 0
+            size_hint_y:None
+            height:dp(100)
+            do_scroll_x: True
+            do_scroll_y: False
+            effect_cls:"ScrollEffect"
+            MDGridLayout:
+                id:camera_sound_list
+                rows: 1
+                spacing: "20dp"
+                adaptive_width: True
+                height:dp(100)
+                width: self.minimum_width 
+        TitleText:
+            text: "时间戳"
+        ScrollView:
+            bar_width: 0
+            size_hint_y:None
+            height:dp(100)
+            do_scroll_x: True
+            do_scroll_y: False
+            effect_cls:"ScrollEffect"
+            MDGridLayout:
+                id:camera_timestamp_list
+                rows: 1
+                spacing: "20dp"
+                adaptive_width: True
+                height:dp(100)
+                width: self.minimum_width 
+        Widget:
+            size_hint_y:.01
+                
+
+                

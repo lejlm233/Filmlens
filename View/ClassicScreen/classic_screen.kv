@@ -1,0 +1,182 @@
+#:import CameraPreview View.Preview.previewbox
+
+
+<ImageButton>:
+<LutButton>:
+    fit_mode:"fill"
+
+<ZoomButton>:
+<ZoomButtonLens>:
+    fit_mode:"fill"
+    
+
+<ClassicScreenView>:
+    Image:
+        id:background_style
+        fit_mode:"fill"
+
+    MDBoxLayout:
+        id:preview_box
+        orientation:'vertical'
+        size_hint:.6,None
+        height: self.width* 4 / 3
+        pos_hint: {'center_x':.4,'center_y':.6}
+        theme_bg_color: "Custom"
+        md_bg_color:"grey"
+        CameraPreview:
+            id: preview
+            #letterbox_color: .1, .1, .1, 0
+        
+    Image:     
+        id:drop_shutter
+        size_hint: None,None
+        size: preview_box.size
+        pos_hint: {'center_x':.4,'center_y':.6}
+        color :1, 1, 1, 1
+        source: 'atlas://assets/CLASSIC/classic/drop_shutter'           
+
+    Image:
+        id:screen_png
+        size_hint: None,None
+        height: preview.height*1.17
+        width: preview.width * 1.17
+        color :1, 1, 1, 1
+        source : 'atlas://assets/CLASSIC/classic/screenbox'
+        pos_hint: {'center_x':.4,'center_y':.6}
+    
+    MDFloatLayout:
+        id:button_box
+        Image:
+            #胶片显示框
+            id:film_screen
+            fit_mode:"fill"
+            source: "atlas://assets/CLASSIC/classic/lut_screen2" 
+            pos_hint  :{'center_x':.2,'center_y':.22}
+            size_hint: .24, None
+            height:self.width * (663 / 387)
+        ScrollView:
+            id:carousel_box
+            size_hint: None, None
+            width: film_screen.width*0.7
+            height:self.width* 2
+            bar_width: 0
+            do_scroll_x: False
+            do_scroll_y: True
+            always_overscroll: False
+            effect_cls:"ScrollEffect"
+            pos_hint: {'center_x':.2,'center_y':.22}
+            MDGridLayout:
+                cols: 1
+                spacing: "0dp"
+                adaptive_height: True
+                LutButton:
+                    #显示拍照完成图片
+                    id:preview_image
+                    on_release: root.play()
+                    size_hint: None, None
+                    width:carousel_box.width
+                    height:self.width
+                    source:'atlas://assets/Other/mini_icon/photo_view'
+                LutButton:
+                    #显示当前胶片
+                    id:lut_image
+                    on_release: root.change_film()
+                    size_hint: None, None
+                    width:carousel_box.width
+                    height:self.width
+                    source:'atlas://assets/Other/mini_icon/film'
+                LutButton:
+                    #显示相机样式按钮
+                    on_release:root.change_camera()
+                    size_hint: None, None
+                    width:carousel_box.width
+                    height:self.width
+                    source:'atlas://assets/Other/mini_icon/camera_style'
+                LutButton:
+                    #显示设置按钮
+                    on_release: root.menu()
+                    size_hint: None, None
+                    width:carousel_box.width
+                    height:self.width
+                    source:'atlas://assets/Other/mini_icon/settings'
+            
+
+        Button:
+            id:menu
+            on_press: root.menu()
+            fit_mode:"fill"
+            background_normal: 'atlas://assets/CLASSIC/classic/settings'
+            background_down:   'atlas://assets/CLASSIC/classic/settings_press'
+            pos_hint : {'center_x':.2,'center_y':.9}
+            size_hint: .16, None
+            height:self.width
+            border: 0, 0, 0, 0
+
+        ImageButton:
+            id:other
+            on_press: root.select_camera('toggle')
+            source: 'atlas://assets/CLASSIC/classic/back_view'
+            pos_hint  : {'center_x':.7,'center_y':.9}
+            fit_mode:"fill"
+            size_hint: .3, None
+            height:self.width* 91 / 135
+        ImageButton:
+            id:flash
+            on_press: root.flash()
+            source: 'atlas://assets/CLASSIC/classic/flash_off'
+            pos_hint  : {'center_x':.78,'center_y':.28}
+            fit_mode:"fill"
+            size_hint: .3, None
+            height:self.width* 19 / 15
+        ImageButton:
+            id:time_step
+            on_press: root.time_step()
+            source: 'atlas://assets/CLASSIC/classic/time0s'
+            pos_hint  : {'center_x':.75,'center_y':.32}
+            fit_mode:"fill"
+            size_hint: .3, None
+            height:self.width* 100 / 111
+            
+        ImageButton:
+            id:switch
+            on_press: root.switch_ev_zoom()
+            source: 'atlas://assets/CLASSIC/classic/switch_zoom'
+            pos_hint  : {'center_x':.83,'center_y':.1}
+            fit_mode:"fill"
+            size_hint: .3, None
+            height:self.width* 50 / 43
+
+        Image:
+            pos_hint  : {'center_x':1,'center_y':.1}
+            source:'atlas://assets/CLASSIC/classic/zoom_shadow'
+            fit_mode:"fill"
+            size_hint: .4, None
+            height:self.width
+
+        ZoomButton:
+            id:zoom
+            source: 'atlas://assets/CLASSIC/classic/zoom'
+            pos_hint  : {'center_x':1,'center_y':.1}
+            fit_mode:"fill"
+            size_hint: .4, None
+            height:self.width
+
+        Image:
+            #指示灯
+            id:pilotlamp
+            pos_hint  : {'center_x':.85,'center_y':.8}
+            source:'atlas://assets/CLASSIC/classic/pilotlamp_off'
+            fit_mode:"fill"
+            size_hint : .05, None
+            height:self.width
+
+
+        Button:
+            id:photo
+            fit_mode:"fill"
+            on_press: root.photo()
+            background_normal: 'atlas://assets/CLASSIC/classic/shutter'
+            background_down:   'atlas://assets/CLASSIC/classic/shutter_press'
+            pos_hint  : {'center_x':.5,'center_y':.1}
+            size_hint: .24, None
+            height:self.width

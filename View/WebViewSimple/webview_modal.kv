@@ -1,0 +1,24 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomElevationButton View.CustomComponents.custom_components
+
+<WebviewModal>
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(10)
+        theme_bg_color: "Custom"
+        md_bg_color:ThemeColor.get_theme_color("bg_color") 
+        MDBoxLayout:
+            id: search_bar
+            adaptive_height: True
+            spacing: dp(15)
+            MDBoxLayout:
+                adaptive_height: True
+                CustomElevationButton:
+                    icon:"arrow-left"
+                    on_release: root.dismiss()
+        MDBoxLayout:
+            id: webview_size
+            theme_bg_color: "Custom"
+            md_bg_color:ThemeColor.get_theme_color("bg_color") 
+            radius: dp(5)

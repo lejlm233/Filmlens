@@ -1,0 +1,220 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomElevationButton View.CustomComponents.custom_components
+#:import CustomBottomSheet View.CustomComponents.custom_components
+
+<Check_Roll@MDCheckbox>:
+    group: 'group_roll_play'
+    size_hint: .01,.01
+    opacity: 0
+
+<RollPlayCard>:
+    size_hint: None, None
+    size: "100dp","120dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.roll_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .43,'center_y': .5}
+        text: root.show_name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    Check_Roll:
+        id:check_roll_play
+
+
+<Check_Roll_Style@MDCheckbox>:
+    group: 'group_roll_style'
+    size_hint: .01,.01
+    opacity: 0
+
+<RollPlayStyleCard>:
+    size_hint: None, None
+    size: "100dp","120dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.roll_style_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .43,'center_y': .5}
+        text: root.show_name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    Check_Roll_Style:
+        id:check_roll_style
+
+
+<RollPlayScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color") 
+    MDWidget:
+        id:light_box
+        height: root.height
+        width: root.width
+        md_bg_color: 0, 0, 0, 1
+    ScatterPlane:
+        id :roll_show
+        do_rotation:False
+        do_translation_x:False
+        scale:0.6
+        opacity:0.7
+        on_touch_down:root.get_roll_pos()
+        on_touch_move:
+            root.get_roll_pos()
+            root.roll_move_feedback(args[1])
+
+
+
+    CustomBottomSheet:
+        id: roll_play_bottom_sheet_roll_list
+        size_hint_y:.22
+        sheet_type:"standard"
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "胶卷珍藏"
+                text_color: "gray"
+
+        MDBoxLayout:
+            orientation: "vertical"
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(130)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    id:roll_list
+                    rows: 1
+                    spacing: "25dp"
+                    adaptive_width: True
+                    height:dp(130)
+                    width: self.minimum_width 
+            Widget:
+
+    CustomElevationButton:
+        id:light
+        icon:"lightbulb-on-outline"
+        y:roll_play_bottom_sheet_roll_list.height + self.height//3
+        x:root.width-self.width-dp(10)
+        on_release:root.light()  
+
+    CustomElevationButton:
+        id:reset_roll
+        icon:"reload"
+        y:roll_play_bottom_sheet_roll_list.height + self.height//3
+        x:root.width-self.width*2-dp(20)
+        on_release:root.on_rest_roll()  
+
+    CustomElevationButton:
+        id:roll_style
+        icon:"filmstrip"
+        y:roll_play_bottom_sheet_roll_list.height + self.height//3
+        x:root.width-self.width*3-dp(30)
+        on_release:root.on_load_roll_style()
+
+    CustomElevationButton:
+        id:light_color
+        icon:"lightbulb-fluorescent-tube-outline"
+        y:-(dp(50))
+        x:root.width-self.width*2-dp(20)
+        on_release:root.light_box_color_picker()        
+
+    CustomElevationButton:
+        id:save_roll
+        icon:"content-save-outline"
+        y:roll_play_bottom_sheet_roll_list.height + self.height//3
+        x:root.width-self.width*4-dp(40)
+        on_release:root.save_roll()  
+            
+    CustomElevationButton:
+        id:close_roll_play
+        icon:"arrow-left"
+        y: root.height - self.height - self.height
+        x: self.width//2
+        on_release:root.on_close() 
+
+    CustomBottomSheet:
+        id: roll_play_bottom_sheet_color_picker
+        size_hint_y:.4
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "灯光颜色"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: roll_play_bottom_sheet_color_picker.set_state("toggle")
+        MDBoxLayout:
+            id: roll_play_container_color_picker
+            orientation: "vertical"
+            pos_hint: {"center_x": .5, "center_y": .5}
+
+    CustomBottomSheet:
+        id: roll_play_bottom_sheet_roll_style
+        size_hint_y:.25
+        md_bg_color:ThemeColor.get_theme_color("second_color") 
+        on_open: root.move_icon_anim(False)
+        on_close: root.move_icon_anim(True)
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "胶卷材质"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: roll_play_bottom_sheet_roll_style.set_state("toggle")
+        MDBoxLayout:
+            orientation: "vertical"
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(140)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    id:roll_style_list
+                    rows: 1
+                    spacing: "25dp"
+                    adaptive_width: True
+                    height:dp(140)
+                    width: self.minimum_width 
+            Widget:

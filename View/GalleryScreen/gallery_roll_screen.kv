@@ -1,0 +1,70 @@
+#:import  ThemeColor Logic.theme_color
+<RollCard>:
+    size_hint: .5, None
+    height: dp(150)
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    focus_behavior:False
+    ripple_behavior:True
+    radius: [dp(20)]
+    orientation: "vertical"
+    state_press:0
+    AsyncImage:
+        id:roll_image
+        source:root.source
+        size_hint: .8, None
+        height: dp(100)  
+        pos_hint: {'center_x': .5}
+    MDBoxLayout:
+        orientation: "horizontal"
+        adaptive_height: True
+        MDIcon:
+            icon: 'camera'
+            pos_hint: {'center_y': .5}
+            theme_font_name: "Custom"
+            font_name: "MaterialSymbols"
+        MDLabel:
+            id:roll_number
+            adaptive_height: True
+            text:root.number
+            pos_hint: {'center_y': .4}
+            font_style: "Title"
+            role: "small"
+            color: "white" if root.number != "0" else "gray"
+    MDBoxLayout:
+        orientation: "horizontal"
+        adaptive_height: True
+        MDIcon:
+            icon: 'camera_roll'
+            theme_font_name: "Custom"
+            font_name: "MaterialSymbols"
+            pos_hint: {'center_y': .5}
+        MDLabel:
+            adaptive_height: True
+            text: root.lut_name
+            color: ThemeColor.get_theme_color("active_color") if root.number != "0" else "gray"
+            font_style: "Title"
+            role: "small"
+            bold: True
+            pos_hint: {'center_y': .4}
+    
+        
+
+
+<GalleryRollScreen>:
+    RecycleView:
+        id: rv_roll
+        size_hint:.95, None
+        height: root.height - dp(64)
+        y: root.height - self.height - dp(64)
+        effect_cls:"ScrollEffect"
+        viewclass:"RollCard"
+        pos_hint: {'right': 1}
+        RecycleGridLayout:
+            id:gallery_roll_list
+            default_size: None, dp(180)
+            default_size_hint: 1, None
+            size_hint_y: None
+            height: self.minimum_height
+            cols: 2
+            spacing: "20dp"

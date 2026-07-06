@@ -1,0 +1,140 @@
+#:import CameraPreview View.Preview.previewbox
+#:import ElevationPanel  View.CustomComponents.custom_components
+#:import MDRoundSlider View.CustomComponents.custom_components
+#:import  ThemeColor Logic.theme_color
+
+<SimpleImageButton>:
+    size_hint: .14, None
+    height:self.width
+    fit_mode:"fill"
+    radius: [dp(5),dp(5),dp(5),dp(5)]
+
+<SimpleScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color") 
+    MDBoxLayout:
+        orientation: "vertical"
+        Widget:
+            size_hint_y: .05
+        CameraPreview:
+            id: preview
+            letterbox_color: 1, 1, 1, 0
+            size_hint_y: .6
+            pos_hint: {'center_x': .5, 'center_y': .5}
+            Image:
+                id:screen_png
+                height: preview.height
+                width: preview.width
+                source : 'atlas://assets/Simple/simple/screenbox'
+                pos_hint  : {'center_x':.5,'center_y':.5}
+            Image:
+                id:screen_box
+                height: preview.height
+                width: preview.width
+                color :1, 1, 1, 1
+                source : 'atlas://assets/Simple/simple/screenbox'
+                pos_hint  : {'center_x':.5,'center_y':.5}
+            MDBoxLayout:
+                id:shutter_box
+                size_hint: None, None
+                height: preview.height
+                width: preview.width
+                md_bg_color: 0, 0, 0, 1
+                opacity: 0
+
+        MDBoxLayout:
+            size_hint_y:.06
+            Widget:
+                size_hint_x: .1
+            MDSwitch:
+                id:zoom_switch
+                icon_active: "numeric-2"
+                icon_active_color: "white"
+                thumb_color_active: "gray"
+                track_color_active:  "gray"
+                icon_inactive: "numeric-1"
+                icon_inactive_color: "white"
+                thumb_color_inactive: "gray"
+                track_color_inactive: "gray"
+                on_active:root.zoom_view(self.active)
+            Widget:
+                size_hint_x: .04
+            MDButton:
+                style:  "outlined"
+                id:frame
+                size_hint_y:None
+                height:zoom_switch.height
+                on_press: root.select_frame()
+                md_bg_color:"gray"
+                MDButtonText:
+                    id:frame_text
+                    text: "4:3"
+            Widget:
+                size_hint_x: .1
+
+        MDBoxLayout:
+            size_hint_y:.06
+            Widget:
+                size_hint_x: .1
+            MDIconButton:
+                id:flash
+                on_press: root.flash()
+                icon:"flash-off"
+            MDIconButton:
+                id:time_step
+                on_press: root.time_step()
+                icon:"camera-timer"
+            MDIconButton:
+                id:other 
+                on_press: root.select_camera('toggle') 
+                icon:"orbit-variant"
+            MDIconButton:
+                id:camera_list
+                on_press: root.change_camera()
+                icon:"camera"
+            MDIconButton:
+                id:menu
+                on_press:root.menu()
+                icon:"cog"
+            Widget:
+                size_hint_x: .1
+
+        MDFloatLayout:
+            size_hint_y:.04
+            MDRoundSlider:
+                id:Ev
+                range: (-10, 10)
+                value: 0
+                step:10
+                size_hint_x: .8
+                track_active_width: dp(30)
+                track_inactive_width: dp(30)
+                pos_hint: {"center_x": .5, "center_y": .5}
+                track_active_color:ThemeColor.get_theme_color( "active_color")
+                track_inactive_color:ThemeColor.get_theme_color("inactive_color")
+                on_value_pos:root.exposure(self.value/10)
+
+
+        ElevationPanel:
+            size_hint_y:.18
+            md_bg_color: root.md_bg_color
+            Button:
+                id:photo
+                on_press: root.photo()
+                background_normal: 'atlas://assets/Simple/simple/shutter'
+                background_down:   'atlas://assets/Simple/simple/shutter_press'
+                fit_mode:"fill"
+                size_hint: .3, None
+                height:self.width
+                pos_hint  : {'center_x':.5,'center_y':.5}
+            SimpleImageButton:
+                #显示胶片图片
+                id:lut_image
+                on_press: root.change_film()
+                pos_hint  : {'center_x':.8,'center_y':.5}
+                source:'atlas://assets/Other/mini_icon/film'
+            SimpleImageButton:
+                id:photo_view
+                on_press: root.play()
+                source: 'atlas://assets/Other/mini_icon/photo_view'
+                pos_hint  : {'center_x':.2,'center_y':.5}

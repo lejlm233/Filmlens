@@ -1,0 +1,283 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomActionTopAppBarButton View.CustomComponents.custom_components
+#:import CustomBottomSheet View.CustomComponents.custom_components
+#:import TitleText View.CustomComponents.custom_components
+
+<ColorCard>:
+    size_hint: None, None
+    size: "100dp", "100dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    MDIconButton:
+        theme_bg_color: "Custom"
+        md_bg_color:root.color_rgba
+        size_hint: None, None
+        size: "60dp", "60dp"
+        style: "filled"
+        pos_hint: {"center_x": .5, "center_y": .5}
+        on_press:root.on_press()
+    Widget:
+        size_hint_y:.05
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.color_name
+        adaptive_size: True
+        color: ThemeColor.get_theme_color("white") 
+
+
+
+
+
+<NoneWidget@MDBoxLayout>: 
+    adaptive_width: True 
+    flex: 1 
+    Widget: 
+
+<NewSwitch>: 
+    widget_style: "ios"
+    pos_hint: {'center_y': 0.4, 'right': .9} 
+    track_color_disabled:ThemeColor.get_theme_color("active_color") if self.active else ThemeColor.get_theme_color("inactive_color")
+    thumb_color_disabled: ThemeColor.get_theme_color("white_color") 
+    disabled: True
+
+
+<SettingsItemFrame@MDBoxLayout>:
+    orientation: "vertical"
+    adaptive_height: True
+
+    canvas.before:
+        Color:
+            rgba:ThemeColor.get_theme_color("second_color",1) 
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [40,]  # 设置圆角半径
+
+<SettingListItem@MDListItem>:
+    theme_bg_color: "Custom"
+    md_bg_color: 0,0,0,0
+    focus_behavior:False
+
+<SettingsScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color") 
+    MDSliverAppbar:
+        background_color: ThemeColor.get_theme_color("first_color") 
+        hide_appbar: True
+        radius: 40
+        id:settings_box
+        max_height:root.width
+        MDTopAppBar:
+            type: "medium"
+            MDTopAppBarLeadingButtonContainer:
+                CustomActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release:root.on_switch_main()
+            
+            MDTopAppBarTitle:
+                text:"设置"
+            MDTopAppBarTrailingButtonContainer:
+        MDSliverAppbarHeader:
+            id: appbar_header
+            
+                
+                
+
+    CustomBottomSheet:
+        id: setting_bottom_sheet_color_picker
+        size_hint_y:.7
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "补光灯"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: setting_bottom_sheet_color_picker.set_state("toggle")
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: "20dp"
+            MDLabel:
+                adaptive_size: True
+                text: "当前颜色"
+                font_style: "Title"
+                role: "medium"
+                bold: True
+                padding:[self.size[1]*2,0]
+                color:root.light_text_color
+                pos_hint: {"center_x": .5, "center_y": .5}
+                canvas.before:
+                    Color:
+                        rgba:root.light_bg_color # 绑定到 label_color 属性 (1,1,1,1)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [self.size[1]/2,]  # 圆角半径
+            MDBoxLayout:
+                orientation: "vertical"
+                id: color_wheel_container
+                size_hint_y: .7
+            TitleText:
+                text: "推荐颜色"
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(100)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    id:color_list
+                    rows: 1
+                    spacing: "20dp"
+                    adaptive_width: True
+                    height:dp(100)
+                    width: self.minimum_width 
+            Widget:
+                size_hint_y: .1
+
+
+<Content>:
+    orientation: "vertical"
+    padding: "12dp"
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("first_color") 
+
+    SettingsItemFrame:
+        MDBoxLayout:
+            adaptive_height: True
+            MDLabel:
+                text: "  PRO"
+                font_size: 30
+                halign: "left"
+                text_color: ThemeColor.get_theme_color("white_color") 
+        SettingListItem:
+            divider_color:1,1,1,0
+            on_release:root.on_switch("Pro")
+            MDListItemLeadingIcon:
+                icon:"professional-hexagon"
+            MDListItemHeadlineText:
+                text:  "PRO+"
+            MDListItemSupportingText:
+                text: "PRO+ 查询/获取/恢复"
+    NoneWidget:
+        adaptive_height: True
+
+    SettingsItemFrame:
+        MDBoxLayout:
+            adaptive_height: True
+            MDLabel:
+                text: "  功能"
+                font_size: 30
+                halign: "left"
+                text_color: ThemeColor.get_theme_color("white_color") 
+        SettingListItem:
+            on_release:root.open_color_picker()
+            MDListItemLeadingIcon:
+                icon:"television-ambient-light"
+            MDListItemHeadlineText:
+                text:  "补光灯颜色" 
+            MDListItemSupportingText:
+                text:"设置前置闪光灯颜色" 
+        SettingListItem:
+            on_release:root.home_page()
+            divider_color:1,1,1,0
+            MDListItemLeadingIcon:
+                icon:"film"
+            MDListItemHeadlineText:
+                text:"'懒胶片'APP"
+            MDListItemSupportingText:
+                text: "取消拍照功能"   
+            NewSwitch: 
+                id:sw_homepage
+        SettingListItem:
+            on_release:root.feedback()
+            MDListItemLeadingIcon:
+                icon:"triangle-wave"
+            MDListItemHeadlineText:
+                text:  "震动反馈" 
+            MDListItemSupportingText:
+                text:"模拟按键触感反馈" 
+            NewSwitch: 
+                id:sw_feedback
+        SettingListItem:
+            on_release:root.gridline()
+            MDListItemLeadingIcon:
+                icon:"grid"
+            MDListItemHeadlineText:
+                text:  "网格线" 
+            MDListItemSupportingText:
+                text:"开启预览框网格线"
+            NewSwitch: 
+                id:sw_gridline
+        SettingListItem:
+            on_release:root.original()
+            MDListItemLeadingIcon:
+                icon:"raw"
+            MDListItemHeadlineText:
+                text: "保存原图" 
+            MDListItemSupportingText:
+                text:"保留未处理的原图"    
+            NewSwitch: 
+                id:sw_original
+        SettingListItem:
+            on_release:root.live()
+            MDListItemLeadingIcon:
+                icon:"image-filter-vintage"
+            MDListItemHeadlineText:
+                text:"实时预览"
+            MDListItemSupportingText:
+                text: "占用大量性能,谨慎启用"   
+            NewSwitch: 
+                id:sw_live
+        #SettingListItem:
+            #on_release:root.live_quality()
+            #MDListItemLeadingIcon:
+                #icon:"quality-high"
+            #MDListItemHeadlineText:
+                #text:"高质量实时预览"
+            #MDListItemSupportingText:
+                #text: "占用大量性能,谨慎启用"   
+            #NewSwitch: 
+                #id:sw_live_quality
+                #opacity: 1 if sw_live.active else 0.4
+
+    NoneWidget:
+        adaptive_height: True
+
+    SettingsItemFrame:
+        MDBoxLayout:
+            adaptive_height: True
+            MDLabel:
+                text: "  其它"
+                halign: "left"
+                font_size: 30
+                text_color: ThemeColor.get_theme_color("white_color") 
+        SettingListItem:
+            on_release:root.suggest()
+            MDListItemLeadingImage:
+                source: "assets/Other/wjw.png"
+            MDListItemHeadlineText:
+                text:"建议与反馈"
+        SettingListItem:
+            on_release: root.go_redbook()
+            MDListItemLeadingImage:
+                source: "assets/Other/redbook.png"
+            MDListItemHeadlineText:
+                text: "关注小红书"
+            MDListItemSupportingText:
+                text: "关注小红书获取最新动态"
+        SettingListItem:
+            divider_color:1,1,1,0
+            on_release:root.on_switch("About")
+            MDListItemLeadingImage:
+                source: "assets/Other/about.png"
+            MDListItemHeadlineText:
+                text:"关于"
+

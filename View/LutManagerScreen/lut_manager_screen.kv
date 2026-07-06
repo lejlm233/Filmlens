@@ -1,0 +1,74 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomTopAppBar View.CustomComponents.custom_components
+#:import CustomActionTopAppBarButton View.CustomComponents.custom_components
+
+<LutItem>:
+    theme_bg_color: "Custom"
+    md_bg_color: ThemeColor.get_theme_color("icon_color",0)
+    orientation: "vertical"
+    MDBoxLayout:
+        AsyncImage:
+            source:root.roll_path
+            size_hint_x: .3
+        MDBoxLayout:
+            size_hint_x: .7
+            adaptive_height: True
+            orientation: "vertical"
+            MDLabel:
+                adaptive_height: True
+                text: root.name
+                color: "white"
+                font_style: "Title"
+                role: "medium"
+                bold: True
+            MDLabel:
+                adaptive_height: True
+                text:root.description
+                color: "white"
+                font_style: "Body"
+                role: "medium"
+    MDDivider:  
+
+
+
+<LutManagerScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color")
+    MDBoxLayout:
+        orientation: "vertical"
+        adaptive_height: True    
+        CustomTopAppBar:
+            type: "medium"
+            id:top_title_lutmanager
+            MDTopAppBarLeadingButtonContainer:
+                CustomActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release:root.on_close()
+            MDTopAppBarTitle:
+                text: "胶卷管理"
+            MDTopAppBarTrailingButtonContainer:
+                CustomActionTopAppBarButton:
+                    icon: "web-sync"
+                    on_release:root.check_login_state()
+                CustomActionTopAppBarButton:
+                    icon: "shape-square-rounded-plus"
+                    on_release:root.select_file()
+        RecycleView:
+            id: rv_lutmager_roll_list
+            size_hint_y: None
+            height: root.height - top_title_lutmanager.height
+            edge_damping:0
+            effect_cls:"ScrollEffect"
+            viewclass:"LutItem"
+            do_scroll_x: False
+            do_scroll_y: True
+            RecycleGridLayout:
+                default_size_hint: 1, None
+                default_size: None, dp(100)
+                size_hint_y: None
+                height: self.minimum_height
+                cols: 1
+                spacing: "20dp"
+
+                
+            

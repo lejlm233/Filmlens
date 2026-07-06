@@ -1,0 +1,83 @@
+#:import ThemeColor Logic.theme_color
+#:import CustomTopAppBar View.CustomComponents.custom_components
+#:import CustomNavigationBar View.CustomComponents.custom_components
+#:import CustomActionTopAppBarButton View.CustomComponents.custom_components
+#:import CustomActionTopAppBarLabelButton View.CustomComponents.custom_components
+
+<GalleryBaseMDNavigationItem>
+    indicator_color: ThemeColor.get_theme_color("active_color")
+    ripple_effect:False
+
+    MDBoxLayout:
+        icon:None
+        pos_hint: {"center_x": .5,"center_y": .5}
+        size_hint: None, None
+        size:(root.width/2, dp(30))
+        orientation: "vertical"
+        canvas:
+            Color:
+                rgba:ThemeColor.get_theme_color("active_color",1) if root.active else (0, 1, 1, 0)
+            RoundedRectangle:
+                radius: [dp(16), ]
+                size:self.size
+                pos:self.pos
+        AsyncImage:
+            size_hint: None, None
+            size:("30sp", "30sp") if root.active else  ("24sp", "24sp") 
+            pos_hint: {"center_x": .5, "center_y": .5}
+            source: root.icon
+            
+    MDNavigationItemLabel:
+        text: root.text
+        theme_text_color: "Custom"
+        text_color_active:ThemeColor.get_theme_color("active_color")
+
+<GalleryScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color")
+    MDBoxLayout:
+        orientation: "vertical"
+        MDScreenManager:
+            id: gallery_screen_manager
+        CustomNavigationBar:
+            id: gallery_navigationbar
+            on_switch_tabs: root.on_switch_tabs(*args)
+
+            GalleryBaseMDNavigationItem:
+                id: gallery_name
+                icon: ""
+                text: "照片"
+                active: True
+
+            GalleryBaseMDNavigationItem:
+                id: gallery_roll
+                icon: ""
+                text: "胶卷"
+
+            #GalleryBaseMDNavigationItem:
+                #id: gallery_system
+                #icon: "assets/Other/gallery.png"
+                #text: "相册"
+    CustomTopAppBar:
+        type: "small"
+        y:root.height-self.height
+        id:top_title_gallery
+        MDTopAppBarLeadingButtonContainer:
+            CustomActionTopAppBarButton:
+                id: back_button
+                icon: "arrow-up"
+                on_release:root.on_close() if self.opacity == 1 else print(" ")
+        MDTopAppBarTitle:
+            text: " "
+        MDTopAppBarTrailingButtonContainer:
+            MDActionTopAppBarButton:
+                id: importphoto_or_lut_button
+                icon: "shape-square-rounded-plus"
+                theme_bg_color: "Custom"
+                md_bg_color:ThemeColor.get_theme_color("icon_color")
+                theme_icon_color:"Custom"
+                icon_color:"white"
+                on_release: root.select_file() if self.icon == "shape-square-rounded-plus" else root.menu_open()
+
+                
+                

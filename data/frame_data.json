@@ -1,0 +1,38 @@
+[
+    {
+        "name": "S_1",
+        "frame": [
+            0.1,
+            4
+        ],
+        "logo": "filmlens",
+        "frame_color": "#FAFAFA",
+        "bg_color":"#181818"
+    },
+    {
+        "name": "S_2",
+        "frame": [
+            0.1,
+            4
+        ],
+        "logo": "filmlens",
+        "frame_color": "#FAFAFA",
+        "bg_color":"#181818",
+        "text_1": "[color=#676767][size=20sp]STR1[/size][/color]",
+        "text_2":"[color=#000000][size=20sp][b]STR2[/b][/size][/color]",
+        "text_3": "[color=#676767][size=20sp]STR3[/size][/color]"
+    },
+    {
+        "name": "S_3",
+        "frame": [
+            0.1,
+            4
+        ],
+        "logo": "filmlens",
+        "frame_color": "#181818",
+        "bg_color":"#FAFAFA",
+        "text_1": "[color=#FAFAFA][size=20sp]STR1[/size][/color]",
+        "text_2": "[color=#FAFAFA][size=20sp][b]STR2[/b][/size][/color]",
+        "text_3": "[color=#FAFAFA][size=20sp]STR3[/size][/color]"
+    }
+]

@@ -1,0 +1,48 @@
+#:import  ThemeColor Logic.theme_color
+
+
+<FirstScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:"#000000"
+    Image:
+        id:bg_logo
+        source: "assets/presplash.png"
+        x: (root.width-self.width)//2
+        y: (root.height-self.height)//2
+    MDLabel:
+        id:start_label_1
+        text: "  准备好了吗？"
+        opacity: 0 
+        bold: True
+        adaptive_height: True
+        font_style: "Display"
+        role: "small" 
+        pos_hint: {"center_x": .5,'center_y': .8}
+        theme_text_color: "Custom"
+        text_color: ThemeColor.get_theme_color( "active_color")
+    MDLabel:
+        id:start_label_2
+        text: "  那现在开始吧！"
+        opacity: 0 
+        bold: True
+        adaptive_height: True
+        font_style: "Display"
+        role: "small" 
+        pos_hint: {"center_x": .5,'center_y': .7}
+        theme_text_color: "Custom"
+        text_color: ThemeColor.get_theme_color( "active_color")
+
+    MDButton:
+        id:start_btn
+        opacity: 0 
+        style: "filled"
+        on_press: root.switch_sc()
+        theme_bg_color: "Custom"
+        md_bg_color: ThemeColor.get_theme_color("icon_color")
+        pos_hint: {"center_x": .5,'center_y': .3}
+        MDButtonText:
+            text: "开始"
+            theme_text_color: "Custom"
+            text_color: ThemeColor.get_theme_color("text_color")
+
+        

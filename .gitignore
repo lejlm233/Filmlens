@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.manifest
+
+# Build artifacts
+.VSCodeCounter
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+bin/
+
+# IDEs
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Kivy/Buildozer
+.buildozer/
+*.keystore
+*.jks
+keystores/
+
+# Sensitive config - NEVER COMMIT
+Logic/config_local.py
+config_local*.py
+
+# Internal tools and secrets
+agent/
+.workbuddy/
+adb无线连接.txt
+SECURITY_AUDIT_REPORT.md
+
+# Logs
+*.log

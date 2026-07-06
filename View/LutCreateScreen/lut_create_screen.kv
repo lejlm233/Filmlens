@@ -1,0 +1,407 @@
+#:import  ThemeColor Logic.theme_color
+#:import CustomTopAppBar View.CustomComponents.custom_components
+#:import CustomActionTopAppBarButton View.CustomComponents.custom_components
+#:import TitleText View.CustomComponents.custom_components
+#:import MDRoundSlider View.CustomComponents.custom_components
+#:import CustomBottomSheet View.CustomComponents.custom_components
+
+    
+<CheckCreateLutRoll@MDCheckbox>:
+    group: 'group_create_lut_roll'
+    size_hint: .01,.01
+    opacity: 0
+
+<CreateLutRollCard>:
+    size_hint: None, None
+    size: "100dp","120dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.roll_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .43,'center_y': .5}
+        text: root.name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    CheckCreateLutRoll:
+        id:check_lut_lut_roll
+
+
+<CheckCreateLutIcon@MDCheckbox>:
+    group: 'group_create_lut_icon'
+    size_hint: .01,.01
+    opacity: 0
+
+<CreateLutIconCard>:
+    size_hint: None, None
+    size: "100dp","120dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    orientation: "vertical"
+    ripple_behavior:False
+    focus_behavior:False
+    AsyncImage:
+        source:root.roll_path
+        size_hint_x: .8
+        pos_hint: {'center_x': .5,'center_y': .5}
+    Widget:
+        size_hint_y:.1
+    MDLabel:
+        pos_hint: {'center_x': .5,'center_y': .5}
+        text: root.name
+        adaptive_size: True
+        padding:[self.size[1]/2,0]
+        color:  ThemeColor.get_theme_color("inactive_color")  if root.is_selected else ThemeColor.get_theme_color("white") 
+        canvas.before:
+            Color:
+                rgba: ThemeColor.get_theme_color("active_color",1)  if root.is_selected else ThemeColor.get_theme_color("active_color",0) 
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [self.size[1]/2,]  # 圆角半径
+    CheckCreateLutIcon:
+        id:check_lut_lut_icon
+
+
+<RollEditImage@Image+StencilView>:
+    
+
+
+<LutCreatePreviewCard>:
+    size_hint: None,None
+    height:roll_image.height
+    width: roll_image.width
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    AsyncImage:
+        id: roll_image
+        source:root.source
+        size_hint: None, None
+        size: self.texture_size
+        allow_stretch: True
+        keep_ratio: True
+    
+
+<LutCreateScreenView>:
+    theme_bg_color: "Custom"
+    md_bg_color:ThemeColor.get_theme_color("bg_color")
+    MDBoxLayout:
+        orientation: "vertical"
+        CustomTopAppBar:
+            type: "medium"
+            pos_hint: {"top": 1}
+            MDTopAppBarLeadingButtonContainer:
+                CustomActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release: root.on_close()
+            MDTopAppBarTitle:
+                text: "胶卷编辑"
+            MDTopAppBarTrailingButtonContainer:
+                CustomActionTopAppBarButton:
+                    icon: "progress-check"
+                    on_release: root.on_create()
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: "30dp"
+            adaptive_height: True
+            Widget:
+                size_hint_y: .1
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                size_hint_x: .9
+                spacing: "20dp"
+                pos_hint: {"center_x": .5,"center_y": .5}
+                MDTextField:
+                    mode: "outlined"
+                    id:lut_name
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    MDTextFieldHintText:
+                        text: "请输入当前LUT名称"
+                    MDTextFieldMaxLengthText:
+                        max_text_length: 14
+                
+                MDTextField:
+                    mode: "outlined"
+                    id:lut_description
+                    multiline: True
+                    max_height: dp(80)
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    MDTextFieldHintText:
+                        text: "输入对当前LUT的描述"
+                    MDTextFieldMaxLengthText:
+                        max_text_length: 35
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: "20dp"
+                adaptive_height: True
+                size_hint_x: .95
+                pos_hint: {"center_x": .5}
+                MDLabel:
+                    text: "点击胶卷/图标进行编辑"
+                    adaptive_height: True
+                    halign:"left"
+                    bold: True
+                TitleText:
+                    text: "胶卷预览"
+                LutCreatePreviewCard:
+                    id: roll_image
+                    pos_hint: {"center_x": .55,"center_y": .5}
+                    source: "assets/custom_roll/C_1.png"
+                    on_press: root.edit_custom_roll("roll")
+                TitleText:
+                    text: "图标预览"
+                LutCreatePreviewCard:
+                    id: icon_image
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    source:"assets/custom_icon/C_1.png"
+                    on_press: root.edit_custom_roll("icon")
+        Widget:
+    
+    CustomBottomSheet:
+        id: roll_edit_sottom_sheet
+        size_hint_y:.8
+        # Optional.
+        MDBottomSheetDragHandle:
+           # Optional.
+            MDBottomSheetDragHandleTitle:
+             # Optional.
+            MDBottomSheetDragHandleButton:
+                
+        BoxLayout:
+            orientation: "vertical"
+            spacing: "20dp"
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_y: .5
+                RollEditImage:
+                    id: roll_edit_image
+                    allow_stretch: True
+                    keep_ratio: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    ScatterPlane:
+                        id:roll_edit_image_scatter
+                        size: roll_edit_image.size
+                        pos: roll_edit_image.pos
+                        center: roll_edit_image.center
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height: True
+                size_hint_x: .95
+                spacing: "10dp"
+                pos_hint: {"center_x": .5,"center_y": .5}
+                MDLabel:
+                    text:"色彩"
+                    adaptive_size: True
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                MDRoundSlider:
+                    id:roll_color_slider
+                    range:(0,180)
+                    value:0
+                    step:1
+                    size_hint_x: .7
+                    track_active_width: dp(30)
+                    track_inactive_width: dp(30)
+                    pos_hint: {"center_x": .5, "center_y": .5}
+                    track_active_color:ThemeColor.get_theme_color( "active_color")
+                    track_inactive_color:"gray"
+                    on_value_pos:root.update_roll_color(self.value)                        
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height: True
+                size_hint_x: .95
+                spacing: "10dp"
+                pos_hint: {"center_x": .5,"center_y": .5}
+                MDTextField:
+                    mode: "outlined"
+                    id:edit_roll_title
+                    size_hint_x: .4
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    on_cursor:root.uptate_roll_title(self.text)
+                    MDTextFieldHintText:
+                        text: "标题"
+                MDButton:
+                    style: "filled"
+                    on_release: root.title_color_picker()
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    theme_bg_color: "Custom"
+                    md_bg_color: ThemeColor.get_theme_color("icon_color")
+                    MDButtonText:
+                        text: "标题颜色"
+                        theme_text_color: "Custom"
+                        text_color: ThemeColor.get_theme_color("text_color") 
+
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(130)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    id:lut_create_roll_list
+                    rows: 1
+                    spacing: "25dp"
+                    adaptive_width: True
+                    height:dp(130)
+                    width: self.minimum_width 
+            MDButton:
+                style: "filled"
+                on_release: root.update_preview_roll("roll")
+                pos_hint: {'center_x': .5}
+                theme_bg_color: "Custom"
+                md_bg_color: ThemeColor.get_theme_color("icon_color")
+                MDButtonText:
+                    text: "保存"
+                    theme_text_color: "Custom"
+                    text_color: ThemeColor.get_theme_color("text_color") 
+                    
+            Widget:
+                size_hint_y: .1
+
+
+
+
+
+
+    CustomBottomSheet:
+        id: icon_edit_sottom_sheet
+        size_hint_y:.7
+
+        # Optional.
+        MDBottomSheetDragHandle:
+           # Optional.
+            MDBottomSheetDragHandleTitle:
+             # Optional.
+            MDBottomSheetDragHandleButton:
+                
+        BoxLayout:
+            orientation: "vertical"
+            spacing: "20dp"
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_y: .5
+                RollEditImage:
+                    id: icon_edit_image
+                    allow_stretch: True
+                    keep_ratio: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    ScatterPlane:
+                        id:icon_edit_image_scatter
+                        size: icon_edit_image.size
+                        pos: icon_edit_image.pos
+                        center: icon_edit_image.center
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height: True
+                size_hint_x: .95
+                spacing: "10dp"
+                pos_hint: {"center_x": .5,"center_y": .5}
+                MDLabel:
+                    text:"色彩"
+                    adaptive_size: True
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                MDRoundSlider:
+                    id:icon_color_slider
+                    range:(0,180)
+                    value:0
+                    step:1
+                    size_hint_x: .7
+                    track_active_width: dp(30)
+                    track_inactive_width: dp(30)
+                    pos_hint: {"center_x": .5, "center_y": .5}
+                    track_active_color:ThemeColor.get_theme_color( "active_color")
+                    track_inactive_color:"gray"
+                    on_value_pos:root.update_icon_color(self.value)                        
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height: True
+                size_hint_x: .95
+                spacing: "10dp"
+                pos_hint: {"center_x": .5,"center_y": .5}
+                MDTextField:
+                    mode: "outlined"
+                    id:edit_icon_title
+                    size_hint_x: .4
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    on_cursor:root.uptate_icon_title(self.text)
+                    MDTextFieldHintText:
+                        text: "标题"
+                MDButton:
+                    style: "filled"
+                    on_release: root.title_color_picker()
+                    pos_hint: {"center_x": .5,"center_y": .5}
+                    theme_bg_color: "Custom"
+                    md_bg_color: ThemeColor.get_theme_color("icon_color")
+                    MDButtonText:
+                        text: "标题颜色"
+                        theme_text_color: "Custom"
+                        text_color: ThemeColor.get_theme_color("text_color") 
+
+            ScrollView:
+                bar_width: 0
+                size_hint_y:None
+                height:dp(130)
+                do_scroll_x: True
+                do_scroll_y: False
+                effect_cls:"ScrollEffect"
+                MDGridLayout:
+                    id:lut_create_icon_list
+                    rows: 1
+                    spacing: "25dp"
+                    adaptive_width: True
+                    height:dp(130)
+                    width: self.minimum_width 
+            MDButton:
+                style: "filled"
+                on_release: root.update_preview_roll("icon")
+                pos_hint: {'center_x': .5}
+                theme_bg_color: "Custom"
+                md_bg_color: ThemeColor.get_theme_color("icon_color")
+                MDButtonText:
+                    text: "保存"
+                    theme_text_color: "Custom"
+                    text_color: ThemeColor.get_theme_color("text_color") 
+                    
+            Widget:
+                size_hint_y: .1
+
+                     
+    CustomBottomSheet:
+        id: roll_edit_bottom_sheet_color_picker
+        size_hint_y:.4
+        md_bg_color: ThemeColor.get_theme_color("second_color") 
+        MDBottomSheetDragHandle:
+            drag_handle_color: 0, 0, 0, 0
+            MDBottomSheetDragHandleTitle:
+                text:  "标题颜色"
+                text_color: "gray"
+            MDBottomSheetDragHandleButton:
+                theme_icon_color:"Custom"
+                icon_color:ThemeColor.get_theme_color("icon_color")
+                icon: "arrow-down"
+                ripple_effect: False
+                on_release: roll_edit_bottom_sheet_color_picker.set_state("toggle")
+        MDBoxLayout:
+            id: roll_edit_container_color_picker
+            orientation: "vertical"
+            pos_hint: {"center_x": .5, "center_y": .5}

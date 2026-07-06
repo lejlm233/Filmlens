@@ -1,0 +1,206 @@
+#:import CameraPreview View.Preview.previewbox
+
+<CarouselImage>:
+    direction:"bottom"
+    size_hint: None, None
+    loop:True
+    anim_move_duration: 0.2
+    scroll_distance: dp(5)
+
+<LutButtonMetal>:
+    fit_mode:"contain"
+    size_hint: None, None
+    pos_hint  :{'center_x':.5,'center_y':.5}  
+
+<LabelMetal>:
+    halign: "center"
+
+
+
+<MetalScreenView>:
+    Image:
+        id:background_style
+        source: "atlas://assets/Metal/metal/Metal_white"
+        fit_mode:"fill"
+    Image:
+        #显示框
+        id:screen
+        fit_mode:"fill"
+        source: "atlas://assets/Metal/metal/screenbox" 
+        pos_hint: {'center_x':.5,'center_y':.68}
+        size_hint: .95, None
+        height: self.width * (2918 / 2418)
+    MDBoxLayout:
+        id:preview_box
+        orientation:'vertical'
+        size_hint:.7,None
+        height: self.width* 4 / 3
+        pos_hint: {'center_x':.52,'center_y':.68}
+        theme_bg_color: "Custom"
+        md_bg_color:"grey"
+        
+        CameraPreview:
+            id: preview
+            #letterbox_color: .1, .1, .1, 0
+            Image:
+                id:screen_png
+                height: preview.height
+                width: preview.width
+                source : 'atlas://assets/Simple/simple/screenbox'
+                pos_hint  : {'center_x':.5,'center_y':.5}
+            Image:
+                id:screen_box
+                height: preview.height
+                width: preview.width
+                color :1, 1, 1, 1
+                source : 'atlas://assets/Simple/simple/screenbox'
+                pos_hint  : {'center_x':.5,'center_y':.5}
+            MDBoxLayout:
+                id:shutter_box
+                size_hint: None, None
+                height: preview.height
+                width: preview.width
+                md_bg_color: 0, 0, 0, 1
+                opacity: 0
+    
+    MDFloatLayout:
+        id:button_box
+        Image:
+            #胶片显示框
+            id:film_screen
+            fit_mode:"fill"
+            source: "atlas://assets/Metal/metal/lut_screen" 
+            pos_hint  :{'center_x':.85,'center_y':.22}
+            size_hint: .14, None
+            height:self.width *(85/35)
+        LabelMetal:
+            #显示ev调节，拍照计时等
+            id:show_text
+            text:"EV ±0"
+            pos_hint  :{'center_x':.85,'center_y':.22}
+            width: film_screen.width *0.8
+            height:self.width  *(802/317)
+            adaptive_size: True
+            color:1,1,1,1
+            bold: True
+            opacity: 0
+        CarouselImage:
+            id:carousel_box
+            width: film_screen.width *0.8
+            height:self.width  *(802/317)
+            radius: self.width * 0.5
+            pos_hint  :{'center_x':.85,'center_y':.22}
+            opacity: 1
+            LutButtonMetal:
+                #显示拍照完成图片
+                id:preview_image
+                on_release: root.play()
+                width: carousel_box.height
+                height: carousel_box.height
+                source:'atlas://assets/Other/mini_icon/photo_view'
+            LutButtonMetal:
+                #显示当前胶片
+                id:lut_image
+                on_release: root.change_film()
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Other/mini_icon/film'
+            LutButtonMetal:
+                #显示相机样式按钮
+                on_release:root.change_camera()
+                width: carousel_box.width
+                height: self.width *(362/300)
+                source:'assets/style/Metal_white.png'
+            LutButtonMetal:
+                #显示画幅按钮
+                on_release: root.select_frame()
+                id: frame
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/frame43'
+            LutButtonMetal:
+                #显示焦距切换按钮
+                on_release: root.zoom_view()
+                id: zoom_switch
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/zoom1x'
+            LutButtonMetal:
+                #显示曝光补偿按钮
+                on_release: root.open_exposure()
+                id: ev
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/ev'
+            LutButtonMetal:
+                #显示定时按钮
+                on_release: root.time_step()
+                id: time_step
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/timer0'   
+            LutButtonMetal:
+                #显示镜头切换按钮
+                on_release: root.select_camera("toggle")
+                id: lens
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/orbit-variant'  
+            LutButtonMetal:
+                #显示闪光灯按钮
+                on_release: root.flash()
+                id: flash
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/flash_off'                            
+            LutButtonMetal:
+                #显示设置按钮
+                id: menu
+                on_release: root.menu()
+                width: carousel_box.width
+                height: self.width
+                source:'atlas://assets/Metal/metal/cog'
+
+        Button:
+            on_press: root.option(carousel_box.current_slide)
+            fit_mode:"fill"
+            background_normal: 'atlas://assets/Metal/metal/settings'
+            background_down:   'atlas://assets/Metal/metal/settings_press'
+            pos_hint : {'center_x':.3,'center_y':.15}
+            size_hint: .16, None
+            height:self.width *1.5
+            border: 0, 0, 0, 0
+
+
+        Button:
+            on_press: root.option_right()
+            fit_mode:"fill"
+            background_normal: 'atlas://assets/Metal/metal/left'
+            background_down:   'atlas://assets/Metal/metal/left_press'
+            pos_hint : {'center_x':.3,'center_y':.26}
+            size_hint: .16, None
+            height:self.width
+            border: 0, 0, 0, 0
+
+        Button:
+            on_press: root.option_left() 
+            fit_mode:"fill"
+            background_normal: 'atlas://assets/Metal/metal/right'
+            background_down:   'atlas://assets/Metal/metal/right_press'
+            pos_hint : {'center_x':.1,'center_y':.26}
+            size_hint: .16, None
+            height:self.width
+            border: 0, 0, 0, 0
+
+
+
+        Button:
+            id:photo
+            fit_mode:"fill"
+            on_press: root.photo()
+            background_normal: 'atlas://assets/Metal/metal/shutter'
+            background_down:   'atlas://assets/Metal/metal/shutter_press'
+            pos_hint  : {'center_x':.55,'center_y':.22}
+            size_hint: .3, None
+            height:self.width
+            border: 0, 0, 0, 0

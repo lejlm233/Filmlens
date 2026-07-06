@@ -1,0 +1,62 @@
+[
+    {
+        "name": "S_1",
+        "font": "OPPOSans-B",
+        "rgba": [
+            240,
+            210,
+            26,
+            240
+        ],
+        "text_size": 30,
+        "text_top": 1,
+        "text_left": 500,
+        "num_top": 1040,
+        "num_left": 30
+    },
+    {
+        "name": "S_2",
+        "font": "SmileySans-Oblique-2",
+        "rgba": [
+            255,
+            255,
+            255,
+            240
+        ],
+        "text_size": 30,
+        "text_top": 1,
+        "text_left": 500,
+        "num_top": 1040,
+        "num_left": 0
+    },
+    {
+        "name": "S_3",
+        "font": "ZiTiQuanXinYiGuanHeiTi4.0",
+        "rgba": [
+            255,
+            156,
+            0,
+            240
+        ],
+        "text_size": 60,
+        "text_top": 20,
+        "text_left": 0,
+        "num_top": 20,
+        "num_left": 60
+    },
+    {
+        "name": "S_4",
+        "font": "OPPOSans-B",
+        "rgba": [
+            220,
+            216,
+            158,
+            244
+        ],
+        "text_size": 32,
+        "text_top": 0,
+        "text_left": 600,
+        "num_top": 48,
+        "num_left": 20
+    }
+]
